@@ -480,34 +480,6 @@ print("python", platform.python_version(), "| torch", torch.__version__,
 
 All scripts use **seed 42** (`--seed`), which seeds `random`, `numpy`, `torch` and CUDA, plus the DataLoader generator and worker seeds. Add `--deterministic` for bit-exact cuDNN, which is slower.
 
----
-
-## 📊 W&B Dashboard & Plots
-
-1. Open `https://wandb.ai/<WANDB_ENTITY>/CS6886W-A2-MobileNetV2-CIFAR10`.
-2. **Add panel → Parallel coordinates** with axes  
-   `weight_quant_bits → activation_quant_bits → prune_amount → compressed_model_mb → model_compression_ratio → packed_acc`.
-3. Take a screenshot for the PDF. An offline copy is also saved to `results/parallel_coordinates.png`.
-
----
-
-## 📈 Results
-
-Sizes are exact; fill in the accuracy column from `results/compression_results.csv`.
-
-| Config (w / a / prune) | Model MiB | Model CR | Weight CR | Act CR | Test Acc (%) |
-|---|---|---|---|---|---|
-| FP32 baseline | 8.663 | 1.00× | 1.00× | 1.00× | _run Q1_ |
-| 8 / 8 / 0 | 2.231 | 3.88× | 3.88× | 4.00× | _run_ |
-| 4 / 8 / 0 | 1.187 | 7.30× | 7.49× | 4.00× | _run_ |
-| 4 / 8 / 0.5 | 0.934 | 9.27× | 9.67× | 4.00× | _run_ |
-| 4 (dw 8) / 8 / 0.5 | 0.965 | 8.98× | 9.34× | 4.00× | _run_ |
-| 4 / 8 / 0.7 | 0.731 | 11.84× | 12.62× | 4.00× | _run_ |
-
-Activation CR is measured on the input feature maps of every conv/FC layer for one 3×32×32 image (1,623,808 elements; 6,343 KB in FP32).
-
----
-
 ## ⚙️ Project Configuration
 
 | Key | Default |
