@@ -1,0 +1,13 @@
+# Alternative to run_q3_sweep.sh using a native W&B sweep (48 runs):
+#   wandb sweep scripts/sweep_q3.yaml      ->  wandb agent <entity>/<project>/<sweep_id>
+program: test.py
+method: grid
+project: CS6886W-A2-MobileNetV2-CIFAR10
+metric: {name: packed_acc, goal: maximize}
+parameters:
+  weight_quant_bits: {values: [8, 6, 4, 3]}
+  activation_quant_bits: {values: [8, 6, 4]}
+  prune_amount: {values: [0.0, 0.5]}
+  dw_bits: {values: [0, 8]}
+  qat_epochs: {value: 5}
+command: [${env}, python, ${program}, --wandb, ${args}]
