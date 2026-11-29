@@ -12,7 +12,7 @@
 
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 
 1. [Overview](#-overview)
 2. [Repository Structure](#-repository-structure)
@@ -32,7 +32,7 @@
 
 ---
 
-## 🔍 Overview
+## Overview
 
 This repository trains a CIFAR-adapted **MobileNet-v2** on **CIFAR-10** and then applies a **self-written compression pipeline** to reduce the model's **in-memory (RAM/VRAM) size** while retaining accuracy. No compression API is used — no `torch.quantization`, `torch.ao` or `torch.nn.utils.prune`.
 
@@ -50,7 +50,7 @@ Sizes are measured on the **packed model itself**, so a smaller file alone (e.g.
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 mobilenetv2-cifar10-compression/
@@ -101,7 +101,7 @@ mobilenetv2-cifar10-compression/
 
 ---
 
-## 🏗 MobileNet-v2 Architecture
+## MobileNet-v2 Architecture
 
 ```
 Input (3 × 32 × 32)
@@ -130,7 +130,7 @@ IR block = 1×1 expand → BN → ReLU6 → 3×3 depthwise → BN → ReLU6 → 
 
 ---
 
-## 🗜 Compression Method
+## Compression Method
 
 | Component | What is stored in memory |
 |---|---|
@@ -144,7 +144,7 @@ IR block = 1×1 expand → BN → ReLU6 → 3×3 depthwise → BN → ReLU6 → 
 
 ---
 
-## 💻 Installation — Local
+## Installation — Local
 
 ### 1. Clone the repo
 
@@ -186,7 +186,7 @@ wandb login                            # or run this interactively
 
 ---
 
-## ☁️ Running on Google Colab
+## Running on Google Colab
 
 > **All experiments can be run entirely in Google Colab — no local GPU required.**  
 > The companion notebook at `notebooks/CS6886W_A2.ipynb` drives every step.
@@ -480,7 +480,7 @@ print("python", platform.python_version(), "| torch", torch.__version__,
 
 All scripts use **seed 42** (`--seed`), which seeds `random`, `numpy`, `torch` and CUDA, plus the DataLoader generator and worker seeds. Add `--deterministic` for bit-exact cuDNN, which is slower.
 
-## ⚙️ Project Configuration
+## Project Configuration
 
 | Key | Default |
 |---|---|
