@@ -522,6 +522,3 @@ Activation CR is measured on the input feature maps of every conv/FC layer for o
 | QAT | lr 1e-3 cosine, distillation α=0.7, T=4 |
 
 ---
-<p align="center">
-  Made with ❤️ for CS6886W · Systems Engineering for Deep Learning
-</p>
